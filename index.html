@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to Install a Travel eSIM: Trip Date Planner</title>
+<meta name="description" content="Enter your travel dates to see when to buy and install a travel eSIM, when its validity should start, and how many days of cover you need.">
+<link rel="canonical" href="https://travel-esim-date-planner.onrender.com/">
+<style>
+:root{--i:#2a1f14;--m:#6f6152;--l:#e2d6c6;--b:#fbf6ee;--c:#fff;--g:#a8480f}
+@media(prefers-color-scheme:dark){:root{--i:#f4eadd;--m:#b9a894;--l:#46392c;--b:#1b1510;--c:#251d16;--g:#ffab73}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--b);color:var(--i);font:18px/1.6 Charter,Georgia,serif}
+main{max-width:700px;margin:0 auto;padding:44px 20px 60px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+h2{font-size:24px;margin:40px 0 8px}
+.lead,footer{color:var(--m)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+label{font:600 14px system-ui,sans-serif}
+input,select{display:block;width:100%;margin-top:5px;font:16px system-ui,sans-serif;color:var(--i);background:var(--c);border:1px solid var(--l);border-radius:6px;padding:10px}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--g)}
+ol li{padding:0 0 18px}
+ol b{display:block;font:700 15px system-ui,sans-serif;color:var(--g)}
+a{color:var(--g)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--l);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>When should you install a travel eSIM?</h1>
+<p class="lead">Too early and you might start the clock before the trip. Too late and you're hunting for airport Wi-Fi. Enter your dates for a simple schedule.</p>
+<form><label>You fly on<input id="a" type="date"></label><label>You come home on<input id="z" type="date"></label><label>Validity starts<select id="s"><option value="c">On first connection abroad</option><option value="i">As soon as it's installed</option><option value="u">I don't know yet</option></select></label></form>
+<ol id="o" aria-live="polite"></ol>
+<h2>Why the validity rule matters more than the date</h2>
+<p>Most travel eSIMs count their days from the first connection to a network at the destination. Some count from installation or purchase. The seller's plan page should say which. If it doesn't, ask before you pay, because a 7-day plan installed five days early could leave you with two.</p>
+<h2>Which validity should you buy?</h2>
+<p>Count calendar days, including the day you land and the day you leave, then add one for delays. A Monday-to-Sunday trip needs more than a strict seven-day plan if your return flight slips. Common options are 7, 15 and 30 days, and it's worth checking a full list of <a href="https://nokycsim.com/plans">eSIM plans and validity periods</a>, since a 30-day plan sometimes costs little more than a shorter one.</p>
+<h2>Before you install anything</h2>
+<ul>
+<li>Use Wi-Fi. The eSIM profile has to be downloaded.</li>
+<li>Don't delete it to "try again". Many eSIMs can only be installed once.</li>
+<li>Label it with the country, and keep your home line on for bank codes.</li>
+<li>Leave data roaming off for the new line until you arrive.</li>
+</ul>
+<h2>If you'd rather buy a SIM when you land</h2>
+<p>That works in many airports, but allow time for a queue and an ID check. Rules differ by country; this explainer covers <a href="https://nokycsim.com/guides/buy-sim-card-anonymously">buying a SIM without registration</a> and where it isn't possible. For a trip to the States, an <a href="https://nokycsim.com/esim/usa-esim-without-id">eSIM for the USA</a> can be set up at home instead.</p>
+<footer>Last updated 29 December 2026. Made by the team behind <a href="https://nokycsim.com/">NoKYCsim</a>, which sells travel eSIMs, so the plan links above are ours. The planner works with any seller, and your dates stay on this page.</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i),D=864e5,iso=d=>d.toISOString().slice(0,10),f=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const n=new Date(iso(new Date()));$('a').value=iso(new Date(+n+14*D));$('z').value=iso(new Date(+n+23*D));
+function go(){const a=new Date($('a').value),z=new Date($('z').value),s=$('s').value,o=$('o');o.textContent='';const add=(h,t)=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=h;l.append(b,t);o.append(l)};
+if(isNaN(a)||isNaN(z)||z<a){add('Check your dates','The return date needs to be on or after the date you fly.');return}
+const d=Math.round((z-a)/D)+1,v=[7,15,30].find(x=>x>=d+1);
+add('By '+f(new Date(+a-7*D)),"Check that your phone supports eSIM and isn't locked to a carrier. Compare plans while there's time to change your mind.");
+add(f(new Date(+a-2*D))+(s=='c'?': buy and install':': buy, but wait to install'),s=='c'?'Install on home Wi-Fi. The days shouldn\'t start until you connect abroad.':s=='i'?'Save the QR code somewhere you can open offline. Installing now would use up days.':'Ask the seller when the validity starts. Install now only if it starts on first connection.');
+add(f(a)+': travel day',s=='c'?'Switch mobile data to the travel eSIM after landing, and turn on data roaming for that line.':'Install on Wi-Fi just before you board, or at the arrival airport. Then turn on data roaming for that line.');
+add(f(z)+': home',"Switch data back to your home line. Delete the travel eSIM only when you're sure you won't top it up.");
+add('Validity to look for: '+(v?v+' days or more':'over 30 days, or two plans'),'Your trip covers '+d+' calendar day'+(d>1?'s':'')+', plus one spare for delays.')}
+document.addEventListener('input',go);go();
+</script>
+</body>
+</html>
